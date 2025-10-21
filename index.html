@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космическое Путешествие - Анимированный Сайт</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        
+        /* Звездное небо */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* Плавающие планеты */
+        .floating-planet {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        /* Пульсирующий эффект */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+                transform: scale(1.05);
+            }
+        }
+        
+        /* Вращающиеся элементы */
+        .rotate-slow {
+            animation: rotateSlow 10s linear infinite;
+        }
+        
+        .rotate-fast {
+            animation: rotateFast 3s linear infinite;
+        }
+        
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes rotateFast {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Волновая анимация */
+        .wave-text {
+            animation: wave 2s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: translateY(0px); }
+            25% { transform: translateY(-10px); }
+            50% { transform: translateY(0px); }
+            75% { transform: translateY(-5px); }
+        }
+        
+        /* Появление снизу */
+        .slide-up {
+            animation: slideUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Появление слева */
+        .slide-left {
+            animation: slideLeft 1s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        @keyframes slideLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Появление справа */
+        .slide-right {
+            animation: slideRight 1s ease-out forwards;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        @keyframes slideRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Масштабирование */
+        .scale-in {
+            animation: scaleIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Подпрыгивание */
+        .bounce-in {
+            animation: bounceIn 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(-100px);
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(10px);
+            }
+            80% {
+                transform: translateY(-5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Радужный градиент */
+        .rainbow-gradient {
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 400% 400%;
+            animation: rainbowMove 3s ease infinite;
+        }
+        
+        @keyframes rainbowMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Мерцающий текст */
+        .flicker {
+            animation: flicker 1.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Волновой эффект при наведении */
+        .wave-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .wave-hover:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Космический фон */
+        .space-bg {
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+        }
+        
+        /* Неоновое свечение */
+        .neon-glow {
+            text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+        }
+        
+        /* Анимация печатания */
+        .typing {
+            overflow: hidden;
+            border-right: 3px solid #00ff00;
+            white-space: nowrap;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00ff00; }
+        }
+        
+        /* Орбитальное движение */
+        .orbit {
+            animation: orbit 8s linear infinite;
+        }
+        
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+        
+        /* Задержки анимации */
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1s; }
+    </style>
+</head>
+<body class="min-h-full space-bg text-white">
+    <!-- Звездное небо -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Плавающие планеты -->
+    <div class="floating-planet top-20 left-10 text-6xl">🪐</div>
+    <div class="floating-planet top-40 right-20 text-4xl delay-2">🌍</div>
+    <div class="floating-planet bottom-32 left-1/4 text-5xl delay-4">🌙</div>
+    
+    <header class="relative z-10 py-6 px-6">
+        <nav class="container mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3 slide-left">
+                    <div class="text-4xl rotate-slow">🚀</div>
+                    <h1 class="text-2xl font-bold neon-glow text-cyan-400">Космос</h1>
+                </div>
+                <div class="hidden md:flex space-x-6 slide-right">
+                    <a href="#home" class="hover:text-cyan-400 transition-colors wave-hover">Главная</a>
+                    <a href="#planets" class="hover:text-cyan-400 transition-colors wave-hover">Планеты</a>
+                    <a href="#galaxy" class="hover:text-cyan-400 transition-colors wave-hover">Галактика</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition-colors wave-hover">Контакт</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="py-20 px-6 relative">
+            <div class="container mx-auto text-center">
+                <div class="text-8xl mb-8 bounce-in">🌌</div>
+                <h2 class="text-6xl font-bold mb-6 rainbow-gradient bg-clip-text text-transparent scale-in delay-1">
+                    Космическое Путешествие
+                </h2>
+                <div class="typing text-2xl text-green-400 mb-8 mx-auto max-w-2xl delay-2">
+                    Исследуйте бесконечные просторы вселенной
+                </div>
+                <p class="text-xl text-gray-300 mb-10 max-w-3xl mx-auto slide-up delay-3">
+                    Отправьтесь в невероятное путешествие через галактики, звезды и планеты. Откройте для себя тайны космоса с потрясающими анимациями!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center slide-up delay-4">
+                    <button class="pulse-glow bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all">
+                        Начать путешествие 🚀
+                    </button>
+                    <button class="wave-hover border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black px-8 py-4 rounded-full text-lg font-semibold transition-all">
+                        Смотреть видео 📹
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Орбитальные элементы -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <div class="orbit text-3xl">🛸</div>
+            </div>
+        </section>
+
+        <!-- Planets Section -->
+        <section id="planets" class="py-16 px-6 relative">
+            <div class="container mx-auto">
+                <h3 class="text-5xl font-bold text-center mb-4 wave-text neon-glow text-purple-400">
+                    Планеты Солнечной Системы
+                </h3>
+                <p class="text-center text-gray-300 mb-12 text-lg flicker">Каждая планета уникальна и прекрасна</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="wave-hover bg-gradient-to-br from-red-900 to-orange-900 p-6 rounded-2xl border-2 border-red-500 pulse-glow slide-up delay-1">
+                        <div class="text-6xl mb-4 text-center rotate-slow">☿️</div>
+                        <h4 class="text-2xl font-bold text-red-400 mb-3 neon-glow">Меркурий</h4>
+                        <p class="text-gray-300">Ближайшая к Солнцу планета с экстремальными температурами.</p>
+                    </div>
+                    
+                    <div class="wave-hover bg-gradient-to-br from-yellow-900 to-orange-900 p-6 rounded-2xl border-2 border-yellow-500 pulse-glow slide-up delay-2">
+                        <div class="text-6xl mb-4 text-center rotate-slow">♀️</div>
+                        <h4 class="text-2xl font-bold text-yellow-400 mb-3 neon-glow">Венера</h4>
+                        <p class="text-gray-300">Самая горячая планета с плотной атмосферой.</p>
+                    </div>
+                    
+                    <div class="wave-hover bg-gradient-to-br from-blue-900 to-green-900 p-6 rounded-2xl border-2 border-blue-500 pulse-glow slide-up delay-3">
+                        <div class="text-6xl mb-4 text-center rotate-slow">🌍</div>
+                        <h4 class="text-2xl font-bold text-blue-400 mb-3 neon-glow">Земля</h4>
+                        <p class="text-gray-300">Наш дом - единственная известная планета с жизнью.</p>
+                    </div>
+                    
+                    <div class="wave-hover bg-gradient-to-br from-red-900 to-pink-900 p-6 rounded-2xl border-2 border-red-500 pulse-glow slide-up delay-4">
+                        <div class="text-6xl mb-4 text-center rotate-slow">♂️</div>
+                        <h4 class="text-2xl font-bold text-red-400 mb-3 neon-glow">Марс</h4>
+                        <p class="text-gray-300">Красная планета - цель будущих космических миссий.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galaxy Section -->
+        <section id="galaxy" class="py-16 px-6 relative">
+            <div class="container mx-auto">
+                <h3 class="text-5xl font-bold text-center mb-12 rainbow-gradient bg-clip-text text-transparent scale-in">
+                    Галактические Чудеса
+                </h3>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center slide-left delay-1">
+                        <div class="text-8xl mb-6 rotate-fast">🌌</div>
+                        <h4 class="text-2xl font-bold text-purple-400 mb-4 neon-glow">Млечный Путь</h4>
+                        <p class="text-gray-300">Наша галактика содержит более 100 миллиардов звезд</p>
+                    </div>
+                    
+                    <div class="text-center bounce-in delay-2">
+                        <div class="text-8xl mb-6 pulse-glow">⭐</div>
+                        <h4 class="text-2xl font-bold text-yellow-400 mb-4 neon-glow">Звезды</h4>
+                        <p class="text-gray-300">Гигантские термоядерные реакторы, освещающие космос</p>
+                    </div>
+                    
+                    <div class="text-center slide-right delay-3">
+                        <div class="text-8xl mb-6 rotate-slow">🕳️</div>
+                        <h4 class="text-2xl font-bold text-gray-400 mb-4 neon-glow">Черные дыры</h4>
+                        <p class="text-gray-300">Загадочные объекты с невероятной гравитацией</p>
+                    </div>
+                </div>
+                
+                <!-- Интерактивные элементы -->
+                <div class="mt-16 text-center">
+                    <button onclick="createExplosion()" class="wave-hover bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white px-12 py-6 rounded-full text-xl font-bold transition-all pulse-glow">
+                        Создать взрыв сверхновой! 💥
+                    </button>
+                </div>
+                
+                <div id="explosion-container" class="fixed inset-0 pointer-events-none z-50"></div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 px-6">
+            <div class="container mx-auto max-w-4xl">
+                <h3 class="text-5xl font-bold text-center mb-12 flicker neon-glow text-cyan-400">
+                    Связь с Землей
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="slide-left">
+                        <h4 class="text-2xl font-bold text-purple-300 mb-6 wave-text">Космическая станция</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4 wave-hover">
+                                <div class="text-3xl rotate-slow">📡</div>
+                                <p class="text-gray-300">Орбитальная станция "Мир-2"</p>
+                            </div>
+                            <div class="flex items-center space-x-4 wave-hover">
+                                <div class="text-3xl pulse-glow">📞</div>
+                                <p class="text-gray-300">+7 (космос) 123-45-67</p>
+                            </div>
+                            <div class="flex items-center space-x-4 wave-hover">
+                                <div class="text-3xl flicker">✉️</div>
+                                <p class="text-gray-300">contact@space-journey.galaxy</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-right">
+                        <form class="space-y-4" onsubmit="handleSubmit(event)">
+                            <div class="scale-in delay-1">
+                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Имя космонавта</label>
+                                <input type="text" id="name" name="name" required 
+                                       class="w-full px-4 py-3 bg-gray-800 border-2 border-purple-500 rounded-lg text-white focus:ring-2 focus:ring-cyan-500 focus:border-transparent pulse-glow">
+                            </div>
+                            <div class="scale-in delay-2">
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Космическая почта</label>
+                                <input type="email" id="email" name="email" required 
+                                       class="w-full px-4 py-3 bg-gray-800 border-2 border-purple-500 rounded-lg text-white focus:ring-2 focus:ring-cyan-500 focus:border-transparent pulse-glow">
+                            </div>
+                            <div class="scale-in delay-3">
+                                <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Сообщение из космоса</label>
+                                <textarea id="message" name="message" rows="4" required 
+                                          class="w-full px-4 py-3 bg-gray-800 border-2 border-purple-500 rounded-lg text-white focus:ring-2 focus:ring-cyan-500 focus:border-transparent pulse-glow"></textarea>
+                            </div>
+                            <button type="submit" 
+                                    class="w-full rainbow-gradient text-white py-4 rounded-lg font-bold text-lg transition-all wave-hover">
+                                Отправить в космос 🚀
+                            </button>
+                        </form>
+                        <div id="success-message" class="hidden mt-4 p-4 bg-green-900 border-2 border-green-500 text-green-300 rounded-lg pulse-glow">
+                            Сообщение успешно отправлено в космос! 🌟
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 px-6 bg-black bg-opacity-50">
+        <div class="container mx-auto text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6 bounce-in">
+                <div class="text-4xl rotate-slow">🚀</div>
+                <h5 class="text-2xl font-bold neon-glow text-cyan-400">Космическое Путешествие</h5>
+            </div>
+            <p class="text-purple-300 text-lg mb-6 flicker">Исследуйте бесконечность вместе с нами</p>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="text-4xl hover:text-cyan-400 transition-colors wave-hover rotate-slow">🌍</a>
+                <a href="#" class="text-4xl hover:text-purple-400 transition-colors wave-hover pulse-glow">📡</a>
+                <a href="#" class="text-4xl hover:text-yellow-400 transition-colors wave-hover flicker">⭐</a>
+                <a href="#" class="text-4xl hover:text-red-400 transition-colors wave-hover rotate-fast">🚀</a>
+            </div>
+            <p class="text-gray-400 rainbow-gradient bg-clip-text text-transparent">© 2024 Космическое Путешествие. Все права защищены во всех галактиках.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Создание звездного неба
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 200;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Создание взрыва сверхновой
+        function createExplosion() {
+            const container = document.getElementById('explosion-container');
+            const explosion = document.createElement('div');
+            
+            explosion.innerHTML = '💥';
+            explosion.style.position = 'fixed';
+            explosion.style.left = '50%';
+            explosion.style.top = '50%';
+            explosion.style.transform = 'translate(-50%, -50%)';
+            explosion.style.fontSize = '100px';
+            explosion.style.zIndex = '1000';
+            explosion.style.animation = 'explode 2s ease-out forwards';
+            
+            // Добавляем CSS для анимации взрыва
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes explode {
+                    0% {
+                        transform: translate(-50%, -50%) scale(0);
+                        opacity: 1;
+                    }
+                    50% {
+                        transform: translate(-50%, -50%) scale(3);
+                        opacity: 0.8;
+                    }
+                    100% {
+                        transform: translate(-50%, -50%) scale(10);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            container.appendChild(explosion);
+            
+            // Создаем частицы
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createParticle(container);
+                }, i * 50);
+            }
+            
+            // Удаляем взрыв через 2 секунды
+            setTimeout(() => {
+                container.innerHTML = '';
+                document.head.removeChild(style);
+            }, 2000);
+        }
+
+        // Создание частиц взрыва
+        function createParticle(container) {
+            const particle = document.createElement('div');
+            const particles = ['⭐', '✨', '💫', '🌟'];
+            
+            particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+            particle.style.position = 'fixed';
+            particle.style.left = '50%';
+            particle.style.top = '50%';
+            particle.style.fontSize = '30px';
+            particle.style.pointerEvents = 'none';
+            
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 300 + 100;
+            const endX = Math.cos(angle) * distance;
+            const endY = Math.sin(angle) * distance;
+            
+            particle.style.animation = `particle-fly 1.5s ease-out forwards`;
+            
+            const particleStyle = document.createElement('style');
+            particleStyle.textContent = `
+                @keyframes particle-fly {
+                    0% {
+                        transform: translate(-50%, -50%) translate(0, 0) scale(1);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: translate(-50%, -50%) translate(${endX}px, ${endY}px) scale(0);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(particleStyle);
+            
+            container.appendChild(particle);
+            
+            setTimeout(() => {
+                if (container.contains(particle)) {
+                    container.removeChild(particle);
+                }
+                if (document.head.contains(particleStyle)) {
+                    document.head.removeChild(particleStyle);
+                }
+            }, 1500);
+        }
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Обработка формы
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const message = formData.get('message');
+            
+            // Анимация отправки
+            const button = event.target.querySelector('button[type="submit"]');
+            button.innerHTML = 'Отправляется в космос... 🛸';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                event.target.reset();
+                button.innerHTML = 'Отправить в космос 🚀';
+                button.disabled = false;
+                
+                const successMessage = document.getElementById('success-message');
+                successMessage.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 5000);
+            }, 2000);
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            
+            // Добавляем случайные анимации к элементам
+            setInterval(() => {
+                const elements = document.querySelectorAll('.floating-planet');
+                elements.forEach(element => {
+                    if (Math.random() > 0.7) {
+                        element.style.animation = 'none';
+                        setTimeout(() => {
+                            element.style.animation = 'float 6s ease-in-out infinite';
+                        }, 100);
+                    }
+                });
+            }, 5000);
+        });
+
+        // Эффект параллакса для плавающих планет
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const planets = document.querySelectorAll('.floating-planet');
+            
+            planets.forEach((planet, index) => {
+                const speed = 0.5 + (index * 0.1);
+                planet.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Добавляем интерактивность при наведении мыши
+        document.addEventListener('mousemove', (e) => {
+            const stars = document.querySelectorAll('.star');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            stars.forEach((star, index) => {
+                if (index % 10 === 0) { // Только каждая 10-я звезда для производительности
+                    const moveX = (mouseX - 0.5) * 20;
+                    const moveY = (mouseY - 0.5) * 20;
+                    star.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99158f6fb5de4637',t:'MTc2MDkzMjMyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
